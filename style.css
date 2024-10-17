@@ -1,19 +1,87 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+#header-div{
+    background-color: #201E43;
+    height: 97px;
+    font-size: large;
+    text-align: center;
+    color: aliceblue;
+}
+#body-div{
+    background-color: #001F3F;
+    height: 850px;
+}
 #maroonBox{
-    background-color: maroon;
-    height: 90px;
-    width: 90px;
+    background-color: yellow;
+    height: 100px;
+    width: 100px;
     position: absolute;
     margin: 0;
     z-index: 2
-    
 }
 #greenBox{
     background-color: green;
-    height: 110px;
-    width: 110px;
+    height: 200px;
+    width: 200px;
     position: fixed;
     right: 0;
-    top: 50%;
+    top: 56%;
     -ms-transform: translateY(-50%);
     transform: translateY(-50%);
+}
+
+
+#introductionLabel {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+#introContent {
+    background-color: white;
+    margin: 15% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px; 
+    text-align: center;
+}
+#closeModal {
+    margin-top: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+#gridBox{
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+    border: solid 1px;
+    margin: 5%;
+    padding: 5%;
+}
+.p1Box , .p2Box{
+    width:60%;
+    height: 60px;
+    margin-left: 20%;
+    margin-right: 20%;
+}
+.p1Box{
+    background-color: yellow;
+}
+.p2Box{
+    background-color: blue;
+}
+
+#content-div1{
+    margin-top: 3%;
+    text-align: left;
+}
+.list{
+    margin-left: 5%;
+    font-weight: 300;
 }
