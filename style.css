@@ -1,0 +1,19 @@
+#maroonBox{
+    background-color: maroon;
+    height: 90px;
+    width: 90px;
+    position: absolute;
+    margin: 0;
+    z-index: 2
+    
+}
+#greenBox{
+    background-color: green;
+    height: 110px;
+    width: 110px;
+    position: fixed;
+    right: 0;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
