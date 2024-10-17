@@ -1,6 +1,4 @@
 $(document).ready(function(){
-
-
         //console.log( "window W", $( window ).width() );
         //console.log( "window H", $( window ).height() );
 
@@ -17,10 +15,6 @@ $(document).ready(function(){
             let moveLeft = 50;
             let moveRight = 50;
             let moveDown = 50;
-
-            
-
-
 
                 if(e.keyCode == 38){
                     console.log("Position Top" + position.top + " | " +windowHeight)
