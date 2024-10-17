@@ -9,9 +9,13 @@
     text-align: center;
     color: aliceblue;
 }
+#mainBody-div{
+    display: flex;
+    flex-direction: column;
+}
 #body-div{
     background-color: #001F3F;
-    height: 850px;
+    flex-grow: 1;
 }
 #maroonBox{
     background-color: yellow;
@@ -31,8 +35,6 @@
     -ms-transform: translateY(-50%);
     transform: translateY(-50%);
 }
-
-
 #introductionLabel {
     display: none; 
     position: fixed;
