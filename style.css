@@ -2,16 +2,24 @@
     padding: 0%;
     margin: 0%;
 }
+html, body {
+    height: 100%;
+}
+#container-div{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+#body-div{
+    flex-grow: 1;
+    background-color: #001F3F;
+}
 #header-div{
     background-color: #201E43;
     height: 97px;
     font-size: large;
     text-align: center;
     color: aliceblue;
-}
-#body-div{
-    background-color: #001F3F;
-    height: 850px;
 }
 #maroonBox{
     background-color: yellow;
@@ -39,8 +47,6 @@
     -ms-transform: translateY(-50%);
     transform: translateY(-50%);
 }
-
-
 #introductionLabel {
     display: none; 
     position: fixed;
