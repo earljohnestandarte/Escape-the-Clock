@@ -29,14 +29,6 @@ html, body {
     margin: 0;
     z-index: 2
 }
-#player2{
-    background-color: rgb(73, 16, 61);
-    height: 100px;
-    width: 100px;
-    position: absolute;
-    margin: 0;
-    z-index: 2
-}
 #greenBox{
     background-color: green;
     height: 200px;
