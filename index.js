@@ -14,9 +14,17 @@ $(document).ready(function(){
       left: x
     })
   }); 
+
+ 
+
   $(document).on('keydown', function(e) {
+    
+    var divWidth = $('#body-div').width();  // Replace #myDiv with your selector
+    var divHeight = $('#body-div').height(); // Replace #myDiv with your selector
+
     h = window.innerHeight;
     w = window.innerWidth;
+    
     let offset = myMaroonBox.offset();
     let box = $("#maroonBox"),
         left = 37,
@@ -24,36 +32,49 @@ $(document).ready(function(){
         right = 39,
         down = 40
 
+        var pos = $('#maroonBox').first();
+        var position = pos.position();
+
+    if (e.keyCode == left) {
+        if(position.left > 45){
+            $('#maroonBox').stop();
+            box.animate({left: "-=50"}, "fast");
+        }
+    }
+    else if (e.keyCode == up) {
+        if(position.top < 147){
+            
+        }
+        else{
+            $('#maroonBox').stop();
+            box.animate({top: "-=50"}, "fast");
+        }
+        
+    }
+    else if (e.keyCode == right) {
+        if(position.left < divWidth - 150){
+            $('#maroonBox').stop();
+            box.animate({left:"+=50"}, "fast");
+        }
+        
+    }
+    else if (e.keyCode == down) {
+        if(position.top < divHeight -50){
+            $('#maroonBox').stop();
+            box.animate({top: "+=50"}, "fast");
+        }
+        
+    }
+
     function checkGoal(){
-        if(Math.floor(offset.left)>w-110&&Math.floor(offset.left)<w+110){
+        if(Math.floor(offset.left)>w-200&&Math.floor(offset.left)<w+200){
             if(Math.floor(offset.top)>(h/2)-55 && Math.floor(offset.top)<(h/2)-20){
                 alert("GOALLLL!!!");
                 location.reload();
             }
         }
     }
-
-    if (e.keyCode == left) {
-        $('#maroonBox').stop();
-        box.animate({left: "-=30"}, "fast");
-        checkGoal();
-    }
-    if (e.keyCode == up) {
-        $('#maroonBox').stop();
-        box.animate({top: "-=30"}, "fast");
-        checkGoal();
-    }
-    if (e.keyCode == right) {
-        $('#maroonBox').stop();
-        box.animate({left:"+=30"}, "fast");
-        checkGoal();
-    }
-    if (e.keyCode == down) {
-        $('#maroonBox').stop();
-        box.animate({top: "+=30"}, "fast");
-        checkGoal();
-    }
-
+    checkGoal();
     
     console.log(Math.round(offset.top));
     console.log(h); 
