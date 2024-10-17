@@ -91,3 +91,28 @@ html, body {
     margin-left: 5%;
     font-weight: 300;
 }
+.obstacle{
+    height: 200px;
+    width: 50px;
+    padding: 2px;
+    writing-mode: vertical-lr;
+    text-orientation: upright;
+    position: fixed;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%); 
+    background-color:azure;
+}
+#text{
+    margin-left: 7%;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+#obstacle1{
+    margin-left: 22%;
+}
+#obstacle2{
+    margin-left: 45%;
+}
+#obstacle3{
+    margin-left: 68%;
+}
