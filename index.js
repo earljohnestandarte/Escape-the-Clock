@@ -40,7 +40,7 @@ $(document).ready(function(){
             right = 39,
             down = 40;
 
-        let player2offset = myplayer2Box.offset();  // player 2 ni suhidon lng nko imo function kung knsa n gahimo ani -ryle
+        let offsetP2 = myplayer2Box.offset();  // player 2 ni suhidon lng nko imo function kung knsa n gahimo ani -ryle
         let boxP2 = $('#player2'),
             left2 = 65,
             up2 = 87,
@@ -51,21 +51,17 @@ $(document).ready(function(){
             var position = pos.position();
     
         if (e.keyCode == left) {
-            
             if(position.left > 45){
                 $('#maroonBox').stop();
                 box.animate({left: "-=50"}, "fast");
             }
         }
         else if (e.keyCode == up) {
-            if(position.top < 147){
-                
-            }
-            else{
+            if(position.top > 0){
                 $('#maroonBox').stop();
                 box.animate({top: "-=50"}, "fast");
-            }
-            
+                
+            } 
         }
         else if (e.keyCode == right) {
             if(position.left < divWidth - 150){
@@ -80,6 +76,7 @@ $(document).ready(function(){
                 $('#maroonBox').stop();
                 box.animate({top: "+=50"}, "fast");
             }
+            console.log("down   ")
             
         }
 
