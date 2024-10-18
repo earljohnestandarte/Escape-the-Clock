@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test</title>
-    <script src="js copy/jquery.min.js"></script>
     <script src="function.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,18 +11,7 @@
     <div id="container-div">
         <div id="header-div">Header</div>
         <div id="body-div">
-            <div class="box" id="maroonBox"></div>
-            <div class="box" id="greenBox"></div>
-        </div>
-
-        <div class="obstacle" id="obstacle1">
-            <h2 id="text">hit me!</h2>
-        </div>
-        <div class="obstacle" id="obstacle2">
-            <h2 id="text">hit me!</h2>
-        </div>
-        <div class="obstacle" id="obstacle3">
-            <h2 id="text">hit me!</h2>
+            <canvas id="gameCanvas"></canvas>
         </div>
     </div>
 
@@ -47,7 +35,7 @@
                 <h1 style="text-align: center;">How It Works?</h1>
                 <h4 class="list">1. Each Player Must Pay 5 Pesos Per Game </h4>
                 <h4 class="list">2. Player Box Must Go Inside The Green Box </h4>
-                <h4 class="list">3. First Player To Reach 5 Points, Wins The Game</h4>
+                <h4 class="list">3. First Player To Reach 5 Points Wins The Game</h4>
             </div>
             <button id="closeModal">Close</button>
         </div>

@@ -1,131 +1,154 @@
-$(document).ready(function(){
-    const obstacle1 = $('#obstacle1');
-    const obstacle2 = $('#obstacle2');
-    const obstacle3 = $('#obstacle3');
+window.onload = function() {
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
 
-    let myMaroonBox = $('#maroonBox').last();
-    let w = 0;
-    let h = 0;
-    function randomizeBox() {
-        let boxHeight = 200; 
-        let maxY = window.innerHeight - boxHeight; 
-        let y = Math.floor(Math.random() * maxY); 
-        $('#maroonBox').css({
-            left: 1+"px",
-            top: y+"px" 
+    const player = {
+        x: 50,
+        y: h / 2 - 50,
+        width: 100,
+        height: 100,
+        color: 'yellow',
+        speed: 5, 
+        acceleration: 10,
+        dx: 0,
+        dy: 0
+    };
+
+    const goal = {
+        x: w - 200,
+        y: h / 2 - 100,
+        width: 200,
+        height: 200,
+        color: 'green'
+    };
+
+    const obstacles = [
+        { x: w * 0.25, y: h / 2, width: 50, height: 200, color: 'azure', speed: 5, direction: 1 },
+        { x: w * 0.5, y: h / 2, width: 50, height: 200, color: 'azure', speed: 6, direction: -1 },
+        { x: w * 0.75, y: h / 2, width: 50, height: 200, color: 'azure', speed: 7, direction: 1 }
+    ];
+
+    let score = 0;
+    let isAccelerating = false;
+
+    function drawRect(obj) {
+        ctx.fillStyle = obj.color;
+        ctx.fillRect(obj.x, obj.y, obj.width, obj.height);
+    }
+
+    function checkCollision(player, obstacle) {
+        return (
+            player.x < obstacle.x + obstacle.width &&
+            player.x + player.width > obstacle.x &&
+            player.y < obstacle.y + obstacle.height &&
+            player.y + player.height > obstacle.y
+        );
+    }
+
+    function checkGoal() {
+        if (
+            player.x + player.width > goal.x &&
+            player.x < goal.x + goal.width &&
+            player.y + player.height > goal.y &&
+            player.y < goal.y + goal.height
+        ) {
+            score++;
+            console.log("Goal! Score: " + score);
+    
+            // Increase obstacle speed after each goal
+            obstacles.forEach(obstacle => {
+                obstacle.speed += 2; // Increment speed by 2
+            });
+    
+            if (score === 3) {
+                alert("You win the game!");
+                score = 0;
+    
+                // Stop player movement
+                player.dx = 0;
+                player.dy = 0;
+                resetPlayer();
+                return; // Exit the function after winning
+            }
+    
+            resetPlayer();
+        }
+    }
+    
+
+    function resetPlayer() {
+        player.x = 50;
+        player.y = h / 2 - player.height / 2;
+    }
+
+    function moveObstacles() {
+        obstacles.forEach(obstacle => {
+            obstacle.y += obstacle.speed * obstacle.direction;
+            if (obstacle.y <= 0 || obstacle.y + obstacle.height >= h) {
+                obstacle.direction *= -1;
+            }
         });
     }
-    $(window).resize(function(){
-        h = window.innerHeight;
-        w = window.innerWidth;
-        randomizeBox();
-    }); 
-    $(document).on('keydown', function(e) {
-        let h = window.innerHeight;
-        let w = window.innerWidth;
-        let moveAmount = 50;  
-        let box = $("#maroonBox"); 
-        let left = 37, 
-            up = 38, 
-            right = 39, 
-            down = 40; 
 
-        function checkGoal() {
-            let offset = box.offset();  
-            let boxWidth = 200;
-            let boxHeight = 200;
-        
-            if (Math.floor(offset.left) > w - boxWidth - 50 && Math.floor(offset.left) < w - 50){
-                if (Math.floor(offset.top) > (h/2) - (boxHeight/2) - 50 && Math.floor(offset.top) < (h/2) + (boxHeight/2) + 50){
-                    randomizeBox();
-                }
-            }
+    function handleInput(e) {
+        let movementSpeed = player.speed;
+        if (isAccelerating) {
+            movementSpeed = player.acceleration;
         }
-        function accelerate() {
-            if (e.shiftKey) { 
-                moveAmount += 100;
-            }
-        }
-    
-        if (e.keyCode==left) {
-            accelerate();  
-            box.stop().animate({left:"-="+moveAmount},"fast");  
-            checkGoal();
-        }
-        if (e.keyCode==up) {
-            accelerate();
-            box.stop().animate({top:"-="+moveAmount},"fast");  
-            checkGoal();
-        }
-        if (e.keyCode==right) {
-            accelerate();
-            box.stop().animate({left:"+="+moveAmount},"fast"); 
-            checkGoal();
-        }
-        if (e.keyCode==down) {
-            accelerate();
-            box.stop().animate({top:"+="+moveAmount },"fast");  
-            checkGoal();
-        }
+
+        if (e.key === 'ArrowUp') player.dy = -movementSpeed;
+        if (e.key === 'ArrowDown') player.dy = movementSpeed;
+        if (e.key === 'ArrowLeft') player.dx = -movementSpeed;
+        if (e.key === 'ArrowRight') player.dx = movementSpeed;
+    }
+
+    function stopMovement(e) {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') player.dy = 0;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') player.dx = 0;
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Shift') isAccelerating = true;
+        handleInput(e);
     });
-        // diri gasugod game loop code nga akoa kinawat (para sa obstacles ni)
-    class Game {
-        constructor() {
-            this.element = $('<div class="game"></div>');
-            $('body').append(this.element);
-        }
-        
-        add_obstacle(obstacle) {
-            this.element.append(obstacle.element);
-        }
-    }
-    
-    class Obstacle {
-        constructor(game, element) {
-            this.element = element; 
-            this.game = game; 
-            
-            this.y = this.randomizeY(); 
-            this.speed = this.randomizeSpeed(); 
-            game.add_obstacle(this); 
-            this.set_interval(); 
-        }
-        randomizeY() {
-            const randomInt = Math.floor(Math.random()*(85-15))+15; 
-            return (randomInt*window.innerHeight/100); 
-        }
-        randomizeSpeed() {
-            let speed;
-            const randomValue = Math.random();
-            if (randomValue<0.5) {
-                speed = 25;
-            } else {
-                speed = -25;
-            }
-            return speed; 
-        }
-        set_interval() {
-            setInterval(() => {
-                this.draw();
-            }, 20); 
-        }
-        draw() {
-            this.element.css({
-                top: this.y + "px"
-            });
-            let currentY = parseFloat(this.y);
-            currentY += this.speed;
-            if (currentY > window.innerHeight*0.85||currentY<window.innerHeight*0.15) {
-                this.speed *= -1; 
-            }
-            this.y = currentY;
-        }
-    }
-    const game = new Game();
-    
-    const myObstacle1 = new Obstacle(game, obstacle1);
-    const myObstacle2 = new Obstacle(game, obstacle2);
-    const myObstacle3 = new Obstacle(game, obstacle3);
-    
 
-})
+    document.addEventListener('keyup', function(e) {
+        if (e.key === 'Shift') isAccelerating = false;
+        stopMovement(e);
+    });
+
+    function updatePlayerPosition() {
+        player.x += player.dx;
+        player.y += player.dy;
+
+        if (player.x < 0) player.x = 0;
+        if (player.x + player.width > w) player.x = w - player.width;
+        if (player.y < 0) player.y = 0;
+        if (player.y + player.height > h) player.y = h - player.height;
+    }
+
+    function gameLoop() {
+        ctx.clearRect(0, 0, w, h);
+
+        drawRect(player);
+        drawRect(goal);
+        obstacles.forEach(drawRect);
+
+        moveObstacles();
+        updatePlayerPosition();
+        checkGoal();
+
+        obstacles.forEach(obstacle => {
+            if (checkCollision(player, obstacle)) {
+                console.log("Collision detected!");
+                resetPlayer();
+            }
+        });
+
+        requestAnimationFrame(gameLoop);
+    }
+
+    gameLoop();
+};
