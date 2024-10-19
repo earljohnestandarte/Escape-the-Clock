@@ -71,7 +71,8 @@ window.onload = function () {
 
             if(score>currentTopscore){
                 highestScore(score);
-                displayHighest.textContent ="Score to Beat: " +score;
+                currentTopscore = localStorage.getItem('highestScore');
+                displayHighest.textContent ="Highest-Score: " +currentTopscore;
             }
             scoreboard.textContent = "Score: " + score;
 
@@ -196,14 +197,20 @@ window.onload = function () {
         }, 500); // Add slight delay to reset the game
     }
 
-    function highestScore(score){
-        let setscore = score;
+    function highestScore(s){
+        let setscore = s;
         localStorage.setItem('highestScore', setscore);
     }
 
-    // Start the game initially
-    displayHighest.textContent= "Score to Beat: "+currentTopscore;
-    highestScore(score);
+    if(currentTopscore==null){
+        displayHighest.textContent= "Highest-Score: "+ score;
+    }else{
+        displayHighest.textContent ="Highest-Score: "+ currentTopscore;
+    }
+    
+    
+    
     gameLoop();
     startTime();
 };
+ 
