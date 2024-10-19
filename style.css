@@ -25,11 +25,30 @@ html, body {
     background-color: #001F3F;
 }
 #header-div{
+    display: flex;
+    justify-content: space-between;
     background-color: #201E43;
     height: 50px;
     font-size: large;
     text-align: center;
     color: aliceblue;
+    text-align: center;
+}
+#ECSL_LOGO{
+
+}
+#Game_Name{
+    
+}
+#Game_Devs{
+    text-align: left;
+    font-size: 11px;
+}
+.headerBox{
+    width: 25%;
+    background-color: #888;
+    font-size: 25px;
+    height: 50px;
 }
 #scoreboard{
     text-align: center;
@@ -131,5 +150,5 @@ html, body {
     margin-left: 68%;
 }
 #time{
-   text-align: center;
+    text-align: center;
 }
