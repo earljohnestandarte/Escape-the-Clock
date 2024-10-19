@@ -1,8 +1,13 @@
-window.onload = function() {
+window.onload = function () {
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
+    let timer;
+    let sec;
     let w = canvas.width = window.innerWidth;
     let h = canvas.height = window.innerHeight;
+    let animationFrameId;
+    let gameOver = false;
+    let currentTopscore = localStorage.getItem('highestScore');
 
     const player = {
         x: 50,
@@ -10,7 +15,7 @@ window.onload = function() {
         width: 100,
         height: 100,
         color: 'yellow',
-        speed: 5, 
+        speed: 5,
         acceleration: 10,
         dx: 0,
         dy: 0
@@ -30,6 +35,8 @@ window.onload = function() {
         { x: w * 0.75, y: h / 2, width: 50, height: 200, color: 'azure', speed: 7, direction: 1 }
     ];
 
+    let scoreboard = document.getElementById('score');
+    let timeDisplay = document.getElementById('time');
     let score = 0;
     let isAccelerating = false;
 
@@ -55,28 +62,19 @@ window.onload = function() {
             player.y < goal.y + goal.height
         ) {
             score++;
-            console.log("Goal! Score: " + score);
-    
-            // Increase obstacle speed after each goal
-            obstacles.forEach(obstacle => {
-                obstacle.speed += 2; // Increment speed by 2
-            });
-    
-            if (score === 3) {
-                alert("You win the game!");
-                score = 0;
-    
-                // Stop player movement
-                player.dx = 0;
-                player.dy = 0;
-                resetPlayer();
-                return; // Exit the function after winning
+            sec=sec+2;
+            if(score>currentTopscore){
+                highestScore(score);
             }
-    
+            scoreboard.textContent = "Score: " + score;
+
+            obstacles.forEach(obstacle => {
+                obstacle.speed += 2;
+            });
+
             resetPlayer();
         }
     }
-    
 
     function resetPlayer() {
         player.x = 50;
@@ -109,12 +107,12 @@ window.onload = function() {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') player.dx = 0;
     }
 
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         if (e.key === 'Shift') isAccelerating = true;
         handleInput(e);
     });
 
-    document.addEventListener('keyup', function(e) {
+    document.addEventListener('keyup', function (e) {
         if (e.key === 'Shift') isAccelerating = false;
         stopMovement(e);
     });
@@ -130,25 +128,71 @@ window.onload = function() {
     }
 
     function gameLoop() {
-        ctx.clearRect(0, 0, w, h);
+        if (!gameOver) {
+            ctx.clearRect(0, 0, w, h);
+            drawRect(player);
+            drawRect(goal);
+            obstacles.forEach(drawRect);
 
-        drawRect(player);
-        drawRect(goal);
-        obstacles.forEach(drawRect);
+            moveObstacles();
+            updatePlayerPosition();
+            checkGoal();
 
-        moveObstacles();
-        updatePlayerPosition();
-        checkGoal();
+            obstacles.forEach(obstacle => {
+                if (checkCollision(player, obstacle)) {
+                    resetPlayer();
+                }
+            });
 
-        obstacles.forEach(obstacle => {
-            if (checkCollision(player, obstacle)) {
-                console.log("Collision detected!");
-                resetPlayer();
-            }
-        });
-
-        requestAnimationFrame(gameLoop);
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
     }
 
+    function startTime() {
+        sec = 10;
+        timeDisplay.textContent = sec + "s"; // Initial time display
+
+        timer = setInterval(() => {
+            sec--;
+            timeDisplay.textContent = sec + "s";
+
+            if (sec <= 0) {
+                clearInterval(timer); // Stop the timer
+                gameOver = true; // Set game as over
+                cancelAnimationFrame(animationFrameId); // Stop the game loop
+                alert("Time is up! Your score is " + score);
+                resetGame();
+            }
+        }, 1000);
+    }
+
+    function resetGame() {
+        setTimeout(() => {
+            // Reset game state
+            score = 0;
+            scoreboard.textContent = "Score: " + score;
+            sec = 10; // Reset timer to 10 seconds
+            timeDisplay.textContent = sec + "s"; // Reset time display
+
+            // Reset player and obstacles
+            resetPlayer();
+            obstacles[0].speed = 5;
+            obstacles[1].speed = 6;
+            obstacles[2].speed = 7;
+
+            // Restart game loop and timer
+            gameOver = false; // Reset gameOver flag
+            startTime(); // Restart timer
+            gameLoop(); // Restart game loop
+        }, 500); // Add slight delay to reset the game
+    }
+
+    function highestScore(score){
+        let setscore = score;
+        localStorage.setItem('highestScore', setscore);
+    }
+
+    // Start the game initially
     gameLoop();
+    startTime();
 };

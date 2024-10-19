@@ -12,6 +12,7 @@ html, body {
 }
 #gameCanvas {
     background-color: #001F3F;
+    position: fixed;
     display: block;
     margin: 0 auto;
     width: 100%;
@@ -25,10 +26,14 @@ html, body {
 }
 #header-div{
     background-color: #201E43;
-    height: 97px;
+    height: 50px;
     font-size: large;
     text-align: center;
     color: aliceblue;
+}
+#scoreboard{
+    text-align: center;
+    background-color: white;
 }
 #maroonBox{
     background-color: yellow;
@@ -124,4 +129,7 @@ html, body {
 }
 #obstacle3{
     margin-left: 68%;
+}
+#time{
+   text-align: center;
 }
