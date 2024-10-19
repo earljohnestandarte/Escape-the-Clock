@@ -8,7 +8,7 @@ window.onload = function () {
     let animationFrameId;
     let gameOver = false;
     let currentTopscore = localStorage.getItem('highestScore');
-
+    let displayHighest = document.getElementById('Highest-Score');
     const player = {
         x: 50,
         y: h / 2 - 50,
@@ -63,8 +63,15 @@ window.onload = function () {
         ) {
             score++;
             sec=sec+2;
+            console.log('time: '+sec)
+            player.speed+=0.5;
+            player.acceleration+=0.5;
+            console.log("playerspeed: "+player.speed)
+            console.log("playeracceleration: "+player.acceleration)
+
             if(score>currentTopscore){
                 highestScore(score);
+                displayHighest.textContent ="Score to Beat: " +score;
             }
             scoreboard.textContent = "Score: " + score;
 
@@ -149,13 +156,13 @@ window.onload = function () {
     }
 
     function startTime() {
-        sec = 10;
+        sec = 30;
         timeDisplay.textContent = sec + "s"; // Initial time display
 
         timer = setInterval(() => {
             sec--;
             timeDisplay.textContent = sec + "s";
-
+            checkGoal();
             if (sec <= 0) {
                 clearInterval(timer); // Stop the timer
                 gameOver = true; // Set game as over
@@ -167,11 +174,13 @@ window.onload = function () {
     }
 
     function resetGame() {
+        player.speed=5;
+        player.acceleration=10;
         setTimeout(() => {
             // Reset game state
             score = 0;
             scoreboard.textContent = "Score: " + score;
-            sec = 10; // Reset timer to 10 seconds
+            sec = 20; // Reset timer to 10 seconds
             timeDisplay.textContent = sec + "s"; // Reset time display
 
             // Reset player and obstacles
@@ -193,6 +202,7 @@ window.onload = function () {
     }
 
     // Start the game initially
+    displayHighest.textContent= "Score to Beat: "+currentTopscore;
     gameLoop();
     startTime();
 };
