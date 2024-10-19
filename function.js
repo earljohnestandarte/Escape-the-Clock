@@ -203,6 +203,7 @@ window.onload = function () {
 
     // Start the game initially
     displayHighest.textContent= "Score to Beat: "+currentTopscore;
+    highestScore(score);
     gameLoop();
     startTime();
 };
