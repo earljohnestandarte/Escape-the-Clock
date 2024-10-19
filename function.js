@@ -1,4 +1,9 @@
 window.onload = function () {
+    const bgsound = new Audio('cool-hip-hop-loop-251857.mp3');
+    const gameoversound = new Audio('negative_beeps-6008.mp3')
+    const goalsound = new Audio('goal.mp3');
+    const hitsound = new Audio('metal-hit-25-193291.mp3')
+    const lvlupsound = new Audio('game-start-6104.mp3');
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     let timer;
@@ -62,6 +67,7 @@ window.onload = function () {
             player.y < goal.y + goal.height
         ) {
             score++;
+            goalsound.play();
             sec=sec+2;
             console.log('time: '+sec)
             player.speed+=0.5;
@@ -71,6 +77,7 @@ window.onload = function () {
 
             if(score>currentTopscore){
                 highestScore(score);
+                lvlupsound.play();
                 currentTopscore = localStorage.getItem('highestScore');
                 displayHighest.textContent ="Highest-Score: " +currentTopscore;
             }
@@ -148,6 +155,8 @@ window.onload = function () {
 
             obstacles.forEach(obstacle => {
                 if (checkCollision(player, obstacle)) {
+                    hitsound.play();
+                    hitsound.currentTime =0;
                     resetPlayer();
                 }
             });
@@ -157,6 +166,7 @@ window.onload = function () {
     }
 
     function startTime() {
+        playloopsound();
         sec = 30;
         timeDisplay.textContent = sec + "s"; // Initial time display
 
@@ -167,6 +177,8 @@ window.onload = function () {
             if (sec <= 0) {
                 clearInterval(timer); // Stop the timer
                 gameOver = true; // Set game as over
+                stoploopsound();
+                gameoversound.play();
                 cancelAnimationFrame(animationFrameId); // Stop the game loop
                 alert("Time is up! Your score is " + score);
                 resetGame();
@@ -200,6 +212,16 @@ window.onload = function () {
     function highestScore(s){
         let setscore = s;
         localStorage.setItem('highestScore', setscore);
+    }
+
+    bgsound.loop = true;
+    function playloopsound(){
+        bgsound.play();
+    }
+    
+    function stoploopsound(){
+        bgsound.pause();
+        bgsound.currentTime =0;
     }
 
     if(currentTopscore==null){
