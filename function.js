@@ -13,6 +13,7 @@ $(document).ready(function(){
     let h = canvas.height = window.innerHeight;
     let animationFrameId;
     let gameOver = false;
+    let pause = false;
     let currentTopscore = localStorage.getItem('highestScore');
     let displayHighest = document.getElementById('Highest-Score');
     const player = {
@@ -56,23 +57,33 @@ $(document).ready(function(){
             $('#scoreboard').show();
             lvlupsound.play();
             startTime();
+            playloopsound();
         })
 
     }
     function showGameOver(){
+        stoploopsound();
+        pause=true;
+        gameoversound.play();
         $('#introductionLabel').css({display: "flex"});
         $('#scoreboard').hide();
         $('#gameCanvas').hide();
+        
         if(score != 0){
             $('#label').text("GAME OVER!\nYour score is "+score+"!")
+            
         }
+            
+        
 
         $('#closeModal').on('click', function(){
             $('#introductionLabel').hide("slow")
             $('#gameCanvas').show();
             $('#scoreboard').show();
             lvlupsound.play();
-            startTime();
+            pause=false;
+            
+            
         })
 
     }
@@ -100,10 +111,10 @@ $(document).ready(function(){
         ) {
             score++;
             goalsound.play();
-            sec=sec+2;
+            sec=sec+3;
             console.log('time: '+sec)
-            player.speed+=0.5;
-            player.acceleration+=0.5;
+            player.speed++;
+            player.acceleration++;
             console.log("playerspeed: "+player.speed)
             console.log("playeracceleration: "+player.acceleration)
 
@@ -187,7 +198,6 @@ $(document).ready(function(){
             
             
         
-            // Keep the player within the bounds of the canvas
             if (player.x < 0) player.x = 0;
             if (player.x + player.width > w) player.x = w - player.width;
             if (player.y < 0) player.y = 0;
@@ -206,77 +216,61 @@ $(document).ready(function(){
     }
 
     function startTime() {
-        playloopsound();
         sec = 30;
-<<<<<<< HEAD
-        timeDisplay.textContent = sec + "s"; 
-=======
-        timeDisplay.textContent = sec + "s"; // Initial time display
+        timeDisplay.textContent = sec + "s";
+        clearInterval(timer);
     
-        clearInterval(timer); // Clear any existing interval before starting a new one
->>>>>>> b2dbb14d8042a811b1a988708165c335f768c536
+        
         timer = setInterval(() => {
             sec--;
             timeDisplay.textContent = sec + "s";
-            if (sec <= 0) {
-                clearInterval(timer); 
+            console.log(sec);
+            
+            if (sec < 0) {
+                gameoversound.pause(); 
                 gameOver = true; 
-                stoploopsound();
-                gameoversound.play();
-<<<<<<< HEAD
+                console.log(sec);
                 cancelAnimationFrame(animationFrameId); 
-                alert("Time is up! Your score is " + score);
-=======
-                cancelAnimationFrame(animationFrameId); // Stop the game loop
-                showGameOver();
->>>>>>> b2dbb14d8042a811b1a988708165c335f768c536
                 resetGame();
+                showGameOver();
+                
             }
+            if(pause){
+                clearInterval(timer);
+            }
+            
         }, 1000);
+        
+        
     }
     
-    function resetGame() {
+    function resetGame() {   
         player.speed = 5;
         player.acceleration = 10;
-        clearInterval(timer); // Clear the existing timer before reset
-        cancelAnimationFrame(animationFrameId); // Stop any previous animation frames
+        clearInterval(timer); 
+        cancelAnimationFrame(animationFrameId); 
     
         setTimeout(() => {
             
             score = 0;
             scoreboard.textContent = "Score: " + score;
-<<<<<<< HEAD
             sec = 20; 
             timeDisplay.textContent = sec + "s"; 
 
             
             
-=======
-            sec = 20; // Reset timer to 20 seconds
-            timeDisplay.textContent = sec + "s"; // Reset time display
-    
-            // Reset player and obstacles
->>>>>>> b2dbb14d8042a811b1a988708165c335f768c536
-            resetPlayer();
+            
             
             obstacles[0].speed = 5;
             obstacles[1].speed = 6;
             obstacles[2].speed = 7;
-<<<<<<< HEAD
+            resetPlayer();
 
             
             gameOver = false; 
             startTime();
             gameLoop(); 
         }, 500); 
-=======
-    
-            // Restart game loop and timer
-            gameOver = false; // Reset gameOver flag
-            startTime(); // Restart timer
-            gameLoop(); // Restart game loop
-        }, 500); // Add slight delay to reset the game
->>>>>>> b2dbb14d8042a811b1a988708165c335f768c536
     }
     
 
