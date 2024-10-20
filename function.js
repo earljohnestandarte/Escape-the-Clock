@@ -1,5 +1,6 @@
 window.onload = function () {
     const bgsound = new Audio('cool-hip-hop-loop-251857.mp3');
+    bgsound.loop = true;
     const gameoversound = new Audio('negative_beeps-6008.mp3')
     const goalsound = new Audio('goal.mp3');
     const hitsound = new Audio('metal-hit-25-193291.mp3')
@@ -152,6 +153,14 @@ window.onload = function () {
             moveObstacles();
             updatePlayerPosition();
             checkGoal();
+            
+            
+        
+            // Keep the player within the bounds of the canvas
+            if (player.x < 0) player.x = 0;
+            if (player.x + player.width > w) player.x = w - player.width;
+            if (player.y < 0) player.y = 0;
+            if (player.y + player.height > h) player.y = h - player.height;
 
             obstacles.forEach(obstacle => {
                 if (checkCollision(player, obstacle)) {
@@ -168,18 +177,17 @@ window.onload = function () {
     function startTime() {
         playloopsound();
         sec = 30;
-        timeDisplay.textContent = sec + "s"; // Initial time display
-
+        timeDisplay.textContent = sec + "s"; 
         timer = setInterval(() => {
             sec--;
             timeDisplay.textContent = sec + "s";
             checkGoal();
             if (sec <= 0) {
-                clearInterval(timer); // Stop the timer
-                gameOver = true; // Set game as over
+                clearInterval(timer); 
+                gameOver = true; 
                 stoploopsound();
                 gameoversound.play();
-                cancelAnimationFrame(animationFrameId); // Stop the game loop
+                cancelAnimationFrame(animationFrameId); 
                 alert("Time is up! Your score is " + score);
                 resetGame();
             }
@@ -190,23 +198,25 @@ window.onload = function () {
         player.speed=5;
         player.acceleration=10;
         setTimeout(() => {
-            // Reset game state
+            
             score = 0;
             scoreboard.textContent = "Score: " + score;
-            sec = 20; // Reset timer to 10 seconds
-            timeDisplay.textContent = sec + "s"; // Reset time display
+            sec = 20; 
+            timeDisplay.textContent = sec + "s"; 
 
-            // Reset player and obstacles
+            
+            
             resetPlayer();
+            
             obstacles[0].speed = 5;
             obstacles[1].speed = 6;
             obstacles[2].speed = 7;
 
-            // Restart game loop and timer
-            gameOver = false; // Reset gameOver flag
-            startTime(); // Restart timer
-            gameLoop(); // Restart game loop
-        }, 500); // Add slight delay to reset the game
+            
+            gameOver = false; 
+            startTime();
+            gameLoop(); 
+        }, 500); 
     }
 
     function highestScore(s){
@@ -214,7 +224,7 @@ window.onload = function () {
         localStorage.setItem('highestScore', setscore);
     }
 
-    bgsound.loop = true;
+    
     function playloopsound(){
         bgsound.play();
     }
