@@ -2,6 +2,7 @@ $(document).ready(function(){
     const bgsound = new Audio('cool-hip-hop-loop-251857.mp3');
     bgsound.loop = true;
     const gameoversound = new Audio('negative_beeps-6008.mp3')
+    const warning = new Audio('time-passing-sound-effect-fast-clock-108403.mp3');
     const goalsound = new Audio('goal.mp3');
     const hitsound = new Audio('metal-hit-25-193291.mp3')
     const lvlupsound = new Audio('game-start-6104.mp3');
@@ -110,8 +111,11 @@ $(document).ready(function(){
             player.y < goal.y + goal.height
         ) {
             score++;
+            scoreboard.style.color = "blue";
             goalsound.play();
-            sec=sec+3;
+            sec=sec+2;
+            timeDisplay.textContent ="+2";
+            timeDisplay.style.color = "green";
             console.log('time: '+sec)
             player.speed++;
             player.acceleration++;
@@ -122,9 +126,11 @@ $(document).ready(function(){
                 highestScore(score);
                 lvlupsound.play();
                 currentTopscore = localStorage.getItem('highestScore');
+                displayHighest.style.color= "red";
                 displayHighest.textContent ="Highest-Score: " +currentTopscore;
             }
             scoreboard.textContent = "Score: " + score;
+            
 
             obstacles.forEach(obstacle => {
                 obstacle.speed += 2;
@@ -223,8 +229,18 @@ $(document).ready(function(){
         
         timer = setInterval(() => {
             sec--;
+            
             timeDisplay.textContent = sec + "s";
+            timeDisplay.style.color ="black";
+            scoreboard.style.color = 'black';
             console.log(sec);
+            if(sec<=5 && sec >0){
+                timeDisplay.style.color ="red";
+                warning.play();
+            }else{
+                warning.pause();
+                warning.currentTime =0;
+            }
             
             if (sec < 0) {
                 gameoversound.pause(); 
