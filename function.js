@@ -117,8 +117,8 @@ $(document).ready(function(){
             timeDisplay.textContent ="+2";
             timeDisplay.style.color = "green";
             console.log('time: '+sec)
-            player.speed++;
-            player.acceleration++;
+            player.speed+=0.5;
+            player.acceleration+=0.5;
             console.log("playerspeed: "+player.speed)
             console.log("playeracceleration: "+player.acceleration)
 
