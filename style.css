@@ -11,6 +11,7 @@ html, body {
     height: 100%;
 }
 #gameCanvas {
+    background-image: url('bk0bvw605n671.png');
     background-color: #001F3F;
     position: fixed;
     display: block;
@@ -42,7 +43,7 @@ html, body {
 #gameTitle{
     margin-top: 7px;
     font-family: fantasy;
-    color: yellow;
+    color: white;
 }
 
 #ccs{
