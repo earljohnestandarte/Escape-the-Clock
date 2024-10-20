@@ -1,4 +1,4 @@
-window.onload = function () {
+$(document).ready(function(){
     const bgsound = new Audio('cool-hip-hop-loop-251857.mp3');
     const gameoversound = new Audio('negative_beeps-6008.mp3')
     const goalsound = new Audio('goal.mp3');
@@ -44,6 +44,37 @@ window.onload = function () {
     let timeDisplay = document.getElementById('time');
     let score = 0;
     let isAccelerating = false;
+
+    function showStart(){
+        $('#introductionLabel').css({display: "flex"});
+        $('#scoreboard').hide();
+        $('#gameCanvas').hide();
+        $('#closeModal').on('click', function(){
+            $('#introductionLabel').hide("slow")
+            $('#gameCanvas').show();
+            $('#scoreboard').show();
+            lvlupsound.play();
+            startTime();
+        })
+
+    }
+    function showGameOver(){
+        $('#introductionLabel').css({display: "flex"});
+        $('#scoreboard').hide();
+        $('#gameCanvas').hide();
+        if(score != 0){
+            $('#label').text("GAME OVER!\nYour score is "+score+"!")
+        }
+
+        $('#closeModal').on('click', function(){
+            $('#introductionLabel').hide("slow")
+            $('#gameCanvas').show();
+            $('#scoreboard').show();
+            lvlupsound.play();
+            startTime();
+        })
+
+    }
 
     function drawRect(obj) {
         ctx.fillStyle = obj.color;
@@ -169,45 +200,49 @@ window.onload = function () {
         playloopsound();
         sec = 30;
         timeDisplay.textContent = sec + "s"; // Initial time display
-
+    
+        clearInterval(timer); // Clear any existing interval before starting a new one
         timer = setInterval(() => {
             sec--;
             timeDisplay.textContent = sec + "s";
-            checkGoal();
             if (sec <= 0) {
                 clearInterval(timer); // Stop the timer
                 gameOver = true; // Set game as over
                 stoploopsound();
                 gameoversound.play();
                 cancelAnimationFrame(animationFrameId); // Stop the game loop
-                alert("Time is up! Your score is " + score);
+                showGameOver();
                 resetGame();
             }
         }, 1000);
     }
-
+    
     function resetGame() {
-        player.speed=5;
-        player.acceleration=10;
+        player.speed = 5;
+        player.acceleration = 10;
+        clearInterval(timer); // Clear the existing timer before reset
+        cancelAnimationFrame(animationFrameId); // Stop any previous animation frames
+    
         setTimeout(() => {
             // Reset game state
             score = 0;
             scoreboard.textContent = "Score: " + score;
-            sec = 20; // Reset timer to 10 seconds
+            sec = 20; // Reset timer to 20 seconds
             timeDisplay.textContent = sec + "s"; // Reset time display
-
+    
             // Reset player and obstacles
             resetPlayer();
             obstacles[0].speed = 5;
             obstacles[1].speed = 6;
             obstacles[2].speed = 7;
-
+    
             // Restart game loop and timer
             gameOver = false; // Reset gameOver flag
             startTime(); // Restart timer
             gameLoop(); // Restart game loop
         }, 500); // Add slight delay to reset the game
     }
+    
 
     function highestScore(s){
         let setscore = s;
@@ -231,8 +266,7 @@ window.onload = function () {
     }
     
     
-    
     gameLoop();
-    startTime();
-};
- 
+    showStart();
+
+});
