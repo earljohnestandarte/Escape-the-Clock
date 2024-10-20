@@ -36,10 +36,29 @@ html, body {
     text-align: center;
 }
 #ECSL_LOGO{
+    display: flex;
 
 }
-#Game_Name{
-    
+#gameTitle{
+    margin-top: 7px;
+    font-family: fantasy;
+    color: yellow;
+}
+
+#ccs{
+    width: 36px
+}
+#fu{
+    width: 45px;
+}
+#ecsl{
+    margin-left: 10%;
+    margin-top: 8px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+#logoContainer{
+    display: block;
+    margin-left: 10%;
 }
 #Game_Devs{
     text-align: left;
